@@ -1,19 +1,20 @@
 /* ============================================================
-   PORTFOLIO — Light Minimal
+   PORTFOLIO — Gradient Studio
    ============================================================ */
 
 /* ---------- Tokens ---------- */
 :root {
-  --bg: #f7f7f4;
+  --bg: #f8f8ff;
   --surface: #ffffff;
-  --text: #111827;
-  --muted: #6b7280;
-  --muted-2: #6f6f69;
-  --line: #e5e5e0;
-  --line-strong: #d6d6d0;
-  --accent: #4f46e5;
-  --accent-dark: #4338ca;
-  --accent-soft: #eef2ff;
+  --text: #17172f;
+  --muted: #686982;
+  --muted-2: #85859d;
+  --line: #e7e7f2;
+  --line-strong: #d8d8e8;
+  --accent: #6d4aff;
+  --accent-dark: #5132d8;
+  --accent-soft: #f0edff;
+  --gradient: linear-gradient(115deg, #6d4aff 0%, #a44bff 52%, #ff70b7 100%);
   --green: #16a34a;
   --danger: #dc2626;
   --radius: 20px;
@@ -38,7 +39,9 @@ html {
 
 body {
   font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-  background: var(--bg);
+  background:
+    radial-gradient(ellipse at 92% 8%, rgba(196, 169, 255, 0.18), transparent 30rem),
+    var(--bg);
   color: var(--text);
   line-height: 1.7;
   font-size: 16px;
@@ -129,7 +132,7 @@ textarea {
   left: 0;
   width: 0;
   height: 2px;
-  background: var(--accent);
+  background: var(--gradient);
   z-index: 1002;
   transition: width 0.1s linear;
 }
@@ -146,7 +149,8 @@ textarea {
 
 .site-header.is-scrolled {
   padding: 12px 0;
-  background: rgba(247, 247, 244, 0.94);
+  background: rgba(248, 248, 255, 0.88);
+  backdrop-filter: blur(18px);
   border-bottom-color: var(--line);
 }
 
@@ -165,7 +169,10 @@ textarea {
 }
 
 .brand-mark {
-  color: var(--accent);
+  color: transparent;
+  background: var(--gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
 }
 
 .nav {
@@ -229,12 +236,13 @@ textarea {
 }
 
 .btn-dark {
-  background: var(--text);
+  background: var(--gradient);
   color: #fff;
+  box-shadow: 0 8px 22px rgba(109, 74, 255, 0.2);
 }
 
 .btn-dark:hover {
-  background: var(--accent);
+  background: linear-gradient(115deg, #5132d8 0%, #8738df 52%, #e5539d 100%);
   transform: translateY(-2px);
   box-shadow: 0 10px 24px rgba(79, 70, 229, 0.24);
 }
@@ -300,7 +308,26 @@ textarea {
 
 /* ---------- Hero ---------- */
 .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   padding: 96px 0 clamp(72px, 9vw, 120px);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: max(-8vw, -100px);
+  width: min(58vw, 680px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.9), transparent 32%),
+    linear-gradient(135deg, rgba(180, 147, 255, 0.2), rgba(255, 155, 201, 0.18));
+  filter: blur(2px);
+  pointer-events: none;
 }
 
 .hero-top {
@@ -326,6 +353,10 @@ textarea {
   gap: 8px;
   font-size: 0.8rem;
   color: var(--muted);
+  padding: 8px 13px;
+  border: 1px solid rgba(109, 74, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.68);
 }
 
 .status-dot {
@@ -353,7 +384,10 @@ textarea {
 }
 
 .hero-title-soft {
-  color: #8f8f89;
+  color: transparent;
+  background: var(--gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
 }
 
 .hero-grid {
@@ -435,9 +469,14 @@ textarea {
 }
 
 .hero-portrait {
+  position: relative;
   justify-self: end;
   width: 100%;
   max-width: 360px;
+  padding: 5px;
+  border-radius: calc(var(--radius) + 5px);
+  background: var(--gradient);
+  box-shadow: 0 28px 70px rgba(101, 69, 206, 0.2);
 }
 
 .hero-portrait img {
@@ -445,12 +484,13 @@ textarea {
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: var(--radius);
-  filter: grayscale(100%);
-  transition: filter 0.6s var(--ease);
+  filter: saturate(0.82);
+  transition: filter 0.6s var(--ease), transform 0.6s var(--ease);
 }
 
 .hero-portrait:hover img {
-  filter: grayscale(0%);
+  filter: saturate(1);
+  transform: scale(0.985);
 }
 
 .hero-portrait figcaption {
@@ -464,6 +504,10 @@ textarea {
 .section {
   padding: clamp(76px, 9.5vw, 120px) 0;
   border-top: 1px solid var(--line);
+}
+
+.section-title {
+  text-shadow: 0 8px 30px rgba(109, 74, 255, 0.08);
 }
 
 .section-head {
@@ -553,6 +597,11 @@ textarea {
   display: grid;
   grid-template-columns: 1fr 1fr;
   margin: 0;
+  padding: 10px 24px;
+  border: 1px solid rgba(109, 74, 255, 0.1);
+  border-radius: var(--radius);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(242, 239, 255, 0.74));
+  box-shadow: 0 20px 55px rgba(48, 38, 99, 0.06);
 }
 
 .stat {
@@ -587,7 +636,10 @@ textarea {
 }
 
 .stat-suffix {
-  color: var(--accent);
+  color: transparent;
+  background: var(--gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
 }
 
 /* ---------- Skills ---------- */
@@ -598,8 +650,18 @@ textarea {
 }
 
 .skill-group {
-  padding-top: 22px;
-  border-top: 1px solid var(--line-strong);
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 14px 40px rgba(48, 38, 99, 0.045);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s, border-color 0.35s;
+}
+
+.skill-group:hover {
+  transform: translateY(-5px);
+  border-color: rgba(109, 74, 255, 0.28);
+  box-shadow: 0 22px 48px rgba(85, 62, 170, 0.1);
 }
 
 .skill-group-head {
@@ -612,7 +674,10 @@ textarea {
 .index {
   font-family: ui-monospace, "SFMono-Regular", "Cascadia Code", Consolas, monospace;
   font-size: 0.7rem;
-  color: var(--accent);
+  color: transparent;
+  background: var(--gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
 }
 
 .skill-group h3 {
@@ -674,7 +739,7 @@ textarea {
 .level-fill {
   width: 0;
   height: 100%;
-  background: var(--accent);
+  background: var(--gradient);
   transition: width 1.2s var(--ease);
 }
 
@@ -682,8 +747,8 @@ textarea {
 .marquee {
   margin-top: clamp(48px, 7vw, 76px);
   padding: 18px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  border-top: 1px solid rgba(109, 74, 255, 0.16);
+  border-bottom: 1px solid rgba(109, 74, 255, 0.16);
   overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
@@ -784,10 +849,13 @@ textarea {
 }
 
 .contact-form {
-  background: var(--surface);
-  border: 1px solid var(--line);
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(140deg, rgba(109, 74, 255, 0.35), rgba(255, 112, 183, 0.2)) border-box;
+  border: 1px solid transparent;
   border-radius: var(--radius);
   padding: clamp(24px, 3.2vw, 36px);
+  box-shadow: 0 24px 70px rgba(48, 38, 99, 0.09);
 }
 
 .form-row {
@@ -897,8 +965,8 @@ textarea {
   place-items: center;
   border: 1px solid var(--line);
   border-radius: 50%;
-  background: var(--surface);
-  color: var(--text);
+  background: var(--gradient);
+  color: #fff;
   cursor: pointer;
   opacity: 0;
   transform: translateY(12px);
@@ -920,7 +988,7 @@ textarea {
 }
 
 .to-top:hover {
-  background: var(--text);
+  background: linear-gradient(115deg, #5132d8 0%, #8738df 52%, #e5539d 100%);
   color: #fff;
   border-color: var(--text);
   transform: translateY(-3px);
