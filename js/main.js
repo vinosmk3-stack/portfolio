@@ -143,7 +143,7 @@
 
     const responses = {
       help: () => echo("Perintah: help, whoami, skills, contact, about, clear", "hint"),
-      whoami: () => echo("Vino Afril Kinanda — Creative Developer"),
+      whoami: () => echo("Vino Afril Kinanda · Creative Developer"),
       about: () => echo("Frontend & backend, design system, dan UI/UX. Berbasis di Dumai, Indonesia."),
       skills: () => echo("HTML, CSS, JS/TS, React, Vue, Tailwind, Node, Python, SQL, Git, Docker.", "ok"),
       contact: () => echo("Email    : vinokinanda536@gmail.com\nGitHub   : github.com/vinosmk3-stack\nInstagram: instagram.com/vinz.zz1404", "ok"),
@@ -188,12 +188,6 @@
     revealEls.forEach((el) => revealObserver.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add("visible"));
-  }
-
-  /* ---------- Marquee: duplicate for seamless loop ---------- */
-  const marqueeInner = document.getElementById("marqueeInner");
-  if (marqueeInner) {
-    marqueeInner.innerHTML += marqueeInner.innerHTML;
   }
 
   /* ---------- Count-up stats ---------- */
@@ -285,7 +279,7 @@
 
       status.classList.add("success");
       status.textContent =
-        "Terima kasih! Ini form demo — pesan belum benar-benar terkirim.";
+        "Terima kasih! Ini form demo. Pesan belum benar-benar terkirim.";
       form.reset();
     });
   }
