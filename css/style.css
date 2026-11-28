@@ -21,6 +21,12 @@
   --green: #16a34a;
   --gold: #d4a017;
   --teal: #0d9488;
+  --red-bright: #ff6b6b;
+  --orange-bright: #fb923c;
+  --blue-bright: #60a5fa;
+  --green-bright: #4ade80;
+  --gold-bright: #facc15;
+  --teal-bright: #2dd4bf;
   --danger: #dc2626;
   --radius: 20px;
   --container: 1120px;
@@ -1184,9 +1190,9 @@ textarea {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(109, 74, 255, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(109, 74, 255, 0.055) 1px, transparent 1px);
-  background-size: 44px 44px;
+    linear-gradient(rgba(109, 74, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(109, 74, 255, 0.1) 1px, transparent 1px);
+  background-size: 40px 40px;
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 82%);
   mask-image: linear-gradient(to bottom, #000 0%, transparent 82%);
 }
@@ -1196,13 +1202,13 @@ textarea {
   inset: 0;
   display: flex;
   justify-content: space-around;
-  opacity: 0.07;
+  opacity: 0.14;
 }
 
 .matrix-rain span {
   writing-mode: vertical-rl;
   font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
-  font-size: 0.7rem;
+  font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.35em;
   color: var(--teal);
@@ -1230,19 +1236,19 @@ textarea {
   position: absolute;
   left: var(--x);
   top: var(--y);
-  width: 4px;
-  height: 4px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: var(--tone);
-  box-shadow: 0 0 10px 2px var(--tone);
-  opacity: 0.35;
+  box-shadow: 0 0 12px 3px var(--tone);
+  opacity: 0.55;
   animation: particle-float 7s ease-in-out infinite;
   animation-delay: var(--delay);
 }
 
 @keyframes particle-float {
-  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.25; }
-  50% { transform: translate3d(6px, -14px, 0); opacity: 0.6; }
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.4; }
+  50% { transform: translate3d(8px, -16px, 0); opacity: 0.85; }
 }
 
 /* ---------- Terminal panels ---------- */
@@ -1250,10 +1256,11 @@ textarea {
   position: relative;
   margin: 22px 0 26px;
   overflow: hidden;
-  border: 1px solid rgba(109, 74, 255, 0.18);
+  border: 1px solid rgba(154, 120, 255, 0.45);
   border-radius: 14px;
-  background: linear-gradient(150deg, rgba(255, 255, 255, 0.94), rgba(244, 241, 255, 0.86));
-  box-shadow: 0 18px 44px rgba(48, 38, 99, 0.08), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+  background: linear-gradient(150deg, #1e1e36 0%, #141427 100%);
+  box-shadow: 0 18px 44px rgba(24, 18, 60, 0.24), 0 0 22px rgba(109, 74, 255, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  color: #e9e9f7;
   font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
   backdrop-filter: blur(8px);
 }
@@ -1286,8 +1293,8 @@ textarea {
   align-items: center;
   gap: 10px;
   padding: 9px 14px;
-  border-bottom: 1px solid rgba(109, 74, 255, 0.14);
-  background: linear-gradient(90deg, rgba(109, 74, 255, 0.13), rgba(255, 112, 183, 0.11), rgba(13, 148, 136, 0.12));
+  border-bottom: 1px solid rgba(154, 120, 255, 0.3);
+  background: linear-gradient(90deg, rgba(109, 74, 255, 0.32), rgba(255, 112, 183, 0.2), rgba(13, 148, 136, 0.24));
   background-size: 200% 100%;
   animation: gradient-drift 12s ease infinite;
 }
@@ -1319,7 +1326,7 @@ textarea {
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: var(--muted);
+  color: #c7c7e0;
 }
 
 .terminal-badge {
@@ -1327,7 +1334,7 @@ textarea {
   font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: var(--teal);
+  color: var(--teal-bright);
 }
 
 .terminal-body {
@@ -1335,7 +1342,7 @@ textarea {
   padding: 14px 16px 16px;
   font-size: 0.76rem;
   line-height: 1.75;
-  color: var(--text);
+  color: #e9e9f7;
 }
 
 .terminal-body::after {
@@ -1345,9 +1352,9 @@ textarea {
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent, var(--teal), transparent);
-  opacity: 0.35;
-  animation: terminal-scan 7s linear infinite;
+  background: linear-gradient(90deg, transparent, var(--teal-bright), rgba(154, 120, 255, 0.75), transparent);
+  opacity: 0.5;
+  animation: terminal-scan 6s linear infinite;
 }
 
 .terminal-body p {
@@ -1368,23 +1375,23 @@ textarea {
 
 .prompt {
   font-weight: 700;
-  color: var(--accent);
+  color: #bda8ff;
 }
 
 .terminal-output {
-  color: var(--muted-2);
+  color: #c4c4dc;
 }
 
 .tag {
   font-weight: 700;
 }
 
-.tag--red { color: var(--red); }
-.tag--orange { color: var(--orange); }
-.tag--blue { color: var(--blue); }
-.tag--green { color: var(--green); }
-.tag--gold { color: var(--gold); }
-.tag--teal { color: var(--teal); }
+.tag--red { color: var(--red-bright); }
+.tag--orange { color: var(--orange-bright); }
+.tag--blue { color: var(--blue-bright); }
+.tag--green { color: var(--green-bright); }
+.tag--gold { color: var(--gold-bright); }
+.tag--teal { color: var(--teal-bright); }
 
 .cursor {
   display: inline-block;
@@ -1403,7 +1410,7 @@ textarea {
 
 @keyframes terminal-scan {
   0% { transform: translateY(0); opacity: 0; }
-  12%, 88% { opacity: 0.35; }
+  12%, 88% { opacity: 0.55; }
   100% { transform: translateY(150px); opacity: 0; }
 }
 
@@ -1432,27 +1439,27 @@ textarea {
 .glitch::before {
   color: var(--blue);
   clip-path: inset(0 0 62% 0);
-  animation: glitch-a 9s steps(1) infinite;
+  animation: glitch-a 6s steps(1) infinite;
 }
 
 .glitch::after {
   color: var(--gold);
   clip-path: inset(58% 0 0 0);
-  animation: glitch-b 9s steps(1) infinite;
+  animation: glitch-b 6s steps(1) infinite;
 }
 
 @keyframes glitch-a {
-  0%, 96%, 100% { opacity: 0; transform: none; }
-  97% { opacity: 0.55; transform: translate(-2px, -1px); }
-  98% { opacity: 0.35; transform: translate(2px, 1px); }
-  99% { opacity: 0; }
+  0%, 92%, 100% { opacity: 0; transform: none; }
+  93% { opacity: 0.75; transform: translate(-3px, -1px); }
+  95% { opacity: 0.5; transform: translate(3px, 1px); }
+  97% { opacity: 0; }
 }
 
 @keyframes glitch-b {
-  0%, 96%, 100% { opacity: 0; transform: none; }
-  97% { opacity: 0.45; transform: translate(2px, 1px); }
-  98% { opacity: 0.3; transform: translate(-2px, -1px); }
-  99% { opacity: 0; }
+  0%, 92%, 100% { opacity: 0; transform: none; }
+  93% { opacity: 0.6; transform: translate(3px, 1px); }
+  95% { opacity: 0.4; transform: translate(-3px, -1px); }
+  97% { opacity: 0; }
 }
 
 /* ---------- Scan over portrait ---------- */
@@ -1462,9 +1469,9 @@ textarea {
   inset: 5px;
   border-radius: var(--radius);
   pointer-events: none;
-  background: linear-gradient(to bottom, transparent, rgba(109, 74, 255, 0.16) 48%, rgba(13, 148, 136, 0.1) 52%, transparent);
+  background: linear-gradient(to bottom, transparent, rgba(109, 74, 255, 0.3) 48%, rgba(13, 148, 136, 0.18) 52%, transparent);
   background-size: 100% 220%;
-  animation: portrait-scan 6s linear infinite;
+  animation: portrait-scan 5s linear infinite;
 }
 
 @keyframes portrait-scan {
@@ -1488,17 +1495,15 @@ textarea {
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  opacity: 0;
+  opacity: 0.45;
   pointer-events: none;
-  animation: neon-border 6s linear infinite;
-  animation-play-state: paused;
+  animation: neon-border 5s linear infinite;
   transition: opacity 0.35s ease;
 }
 
 .skill-group:hover::before,
 .skill-group:focus-within::before {
-  opacity: 0.9;
-  animation-play-state: running;
+  opacity: 1;
 }
 
 .skill-group:hover,
