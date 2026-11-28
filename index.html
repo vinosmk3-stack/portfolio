@@ -15,10 +15,6 @@
   <noscript>
     <style>
       .reveal { opacity: 1; transform: none; }
-      .level:nth-child(1) .level-fill { width: 90%; }
-      .level:nth-child(2) .level-fill { width: 95%; }
-      .level:nth-child(3) .level-fill { width: 85%; }
-      .level:nth-child(4) .level-fill { width: 80%; }
       .terminal-body p { opacity: 1; transform: none; }
     </style>
   </noscript>
@@ -34,12 +30,12 @@
   <!-- Header -->
   <header class="site-header" id="header">
     <div class="container header-inner">
-      <a href="#home" class="brand">Vino Afril<span class="brand-mark">.</span></a>
+      <a href="#home" class="brand">Vino Afril<span class="brand-mark">.</span><span class="brand-tag" aria-hidden="true">/dev</span></a>
 
       <nav class="nav" id="nav" aria-label="Navigasi utama">
-        <a href="#about" class="nav-link">Tentang</a>
-        <a href="#skills" class="nav-link">Skills</a>
-        <a href="#contact" class="nav-link">Kontak</a>
+        <a href="#about" class="nav-link" data-index="01">Tentang</a>
+        <a href="#skills" class="nav-link" data-index="02">Skills</a>
+        <a href="#contact" class="nav-link" data-index="03">Kontak</a>
       </nav>
 
       <div class="header-actions">
@@ -98,6 +94,12 @@
                 <p class="terminal-output"><span class="tag tag--green">Status:</span> Creative Developer</p>
                 <p class="terminal-output"><span class="tag tag--blue">System:</span> Online <span class="cursor" aria-hidden="true"></span></p>
               </div>
+              <div class="terminal-input-row">
+                <span class="prompt">root@kinanda4:~$</span>
+                <label class="sr-only" for="terminalInput">Perintah terminal</label>
+                <input id="terminalInput" type="text" placeholder="ketik 'help'" autocomplete="off" spellcheck="false" />
+              </div>
+              <div class="terminal-live" id="terminalLive" role="status" aria-live="polite"></div>
             </div>
 
             <div class="hero-actions reveal" data-delay="5">
@@ -114,6 +116,12 @@
 
           <figure class="hero-portrait reveal" data-delay="2">
             <img src="img/profile.jpg" width="720" height="720" alt="Foto profil Vino Afril Kinanda" />
+            <div class="hero-orbit" aria-hidden="true">
+              <span class="orbit-chip" style="--ox: -14%; --oy: 10%; --tone: var(--orange)">JS</span>
+              <span class="orbit-chip" style="--ox: 104%; --oy: 24%; --tone: var(--blue)">TS</span>
+              <span class="orbit-chip" style="--ox: -8%; --oy: 72%; --tone: var(--teal)">CSS</span>
+              <span class="orbit-chip" style="--ox: 96%; --oy: 80%; --tone: var(--gold)">API</span>
+            </div>
             <figcaption>Vino Afril Kinanda — Dumai, Indonesia</figcaption>
           </figure>
         </div>
@@ -126,9 +134,32 @@
         <div class="section-head reveal">
           <p class="eyebrow">01 — Tentang</p>
           <h2 class="section-title">Kenalan dulu.</h2>
+          <p class="section-subtitle">Sedikit cerita tentang saya, cara kerja, dan hal yang saya suka bangun.</p>
         </div>
 
         <div class="about-grid">
+          <div class="about-visual reveal">
+            <figure class="about-portrait">
+              <img src="img/profile.jpg" width="720" height="720" alt="Foto profil Vino Afril Kinanda" />
+              <figcaption><span class="tag tag--teal">// profile</span> Vino Afril Kinanda</figcaption>
+            </figure>
+
+            <div class="about-info">
+              <div class="info-card">
+                <span class="info-icon" aria-hidden="true">⌖</span>
+                <div><span>Lokasi</span><strong>Dumai, Indonesia</strong></div>
+              </div>
+              <div class="info-card">
+                <span class="info-icon" aria-hidden="true">◉</span>
+                <div><span>Status</span><strong>Tersedia untuk proyek baru</strong></div>
+              </div>
+              <div class="info-card">
+                <span class="info-icon" aria-hidden="true">⌘</span>
+                <div><span>Fokus</span><strong>Frontend &amp; backend</strong></div>
+              </div>
+            </div>
+          </div>
+
           <div class="about-text reveal">
             <p class="about-lead">
               Saya suka mengubah ide rumit menjadi produk yang sederhana
@@ -163,28 +194,32 @@
               <li>Belajar hal baru setiap hari</li>
             </ul>
 
+            <div class="interest-row" aria-label="Minat teknologi">
+              <span>Design system</span><span>Performa</span><span>Accessibility</span><span>UI/UX</span>
+            </div>
+
             <a href="#contact" class="link-arrow">Mari bekerja sama <span aria-hidden="true">→</span></a>
           </div>
-
-          <dl class="stats reveal" data-delay="1">
-            <div class="stat">
-              <dt>Tahun pengalaman</dt>
-              <dd><span class="stat-num" data-count="2">0</span><span class="stat-suffix">+</span></dd>
-            </div>
-            <div class="stat">
-              <dt>Proyek selesai</dt>
-              <dd><span class="stat-num" data-count="20">0</span><span class="stat-suffix">+</span></dd>
-            </div>
-            <div class="stat">
-              <dt>Teknologi dikuasai</dt>
-              <dd><span class="stat-num" data-count="10">0</span><span class="stat-suffix">+</span></dd>
-            </div>
-            <div class="stat">
-              <dt>Dedikasi</dt>
-              <dd><span class="stat-num" data-count="100">0</span><span class="stat-suffix">%</span></dd>
-            </div>
-          </dl>
         </div>
+
+        <dl class="stats stats--wide reveal" data-delay="1">
+          <div class="stat">
+            <dt>Tahun pengalaman</dt>
+            <dd><span class="stat-num" data-count="2">0</span><span class="stat-suffix">+</span></dd>
+          </div>
+          <div class="stat">
+            <dt>Proyek selesai</dt>
+            <dd><span class="stat-num" data-count="20">0</span><span class="stat-suffix">+</span></dd>
+          </div>
+          <div class="stat">
+            <dt>Teknologi dikuasai</dt>
+            <dd><span class="stat-num" data-count="10">0</span><span class="stat-suffix">+</span></dd>
+          </div>
+          <div class="stat">
+            <dt>Dedikasi</dt>
+            <dd><span class="stat-num" data-count="100">0</span><span class="stat-suffix">%</span></dd>
+          </div>
+        </dl>
       </div>
     </section>
 
@@ -193,70 +228,113 @@
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">02 — Skills</p>
-          <h2 class="section-title">Tech stack saya.</h2>
+          <h2 class="section-title">Technology arsenal.</h2>
+          <p class="section-subtitle">Teknologi yang saya pakai untuk membangun produk digital.</p>
         </div>
 
-        <div class="skills-grid">
-          <article class="skill-group reveal">
-            <div class="skill-group-head">
-              <span class="skill-icon" aria-hidden="true">&lt;/&gt;</span>
-              <span class="index">01</span>
-              <h3>Frontend</h3>
-            </div>
-            <ul class="chips">
-              <li>HTML &amp; CSS</li>
-              <li>JavaScript / TypeScript</li>
-              <li>React &amp; Vue</li>
-              <li>Tailwind CSS</li>
-            </ul>
+        <div class="arsenal-grid">
+          <article class="skill-card reveal" style="--skill-accent: var(--orange)">
+            <span class="skill-card-icon" aria-hidden="true">&lt;/&gt;</span>
+            <h3>HTML5</h3>
+            <p>Markup semantik &amp; struktur konten.</p>
+            <span class="skill-card-index" aria-hidden="true">01</span>
           </article>
-
-          <article class="skill-group reveal" data-delay="1">
-            <div class="skill-group-head">
-              <span class="skill-icon" aria-hidden="true">{ }</span>
-              <span class="index">02</span>
-              <h3>Backend</h3>
-            </div>
-            <ul class="chips">
-              <li>Node.js &amp; Express</li>
-              <li>Python</li>
-              <li>REST API</li>
-              <li>SQL / NoSQL</li>
-            </ul>
+          <article class="skill-card reveal" data-delay="1" style="--skill-accent: var(--blue)">
+            <span class="skill-card-icon" aria-hidden="true">#</span>
+            <h3>CSS3</h3>
+            <p>Styling responsif &amp; layout modern.</p>
+            <span class="skill-card-index" aria-hidden="true">02</span>
           </article>
-
-          <article class="skill-group reveal" data-delay="2">
-            <div class="skill-group-head">
-              <span class="skill-icon" aria-hidden="true">&gt;_</span>
-              <span class="index">03</span>
-              <h3>Tools &amp; Lainnya</h3>
-            </div>
-            <ul class="chips">
-              <li>Git &amp; GitHub</li>
-              <li>Docker</li>
-              <li>CI/CD</li>
-              <li>Figma / UI/UX</li>
-            </ul>
+          <article class="skill-card reveal" data-delay="2" style="--skill-accent: var(--gold)">
+            <span class="skill-card-icon" aria-hidden="true">JS</span>
+            <h3>JavaScript</h3>
+            <p>Logika interaktif di browser.</p>
+            <span class="skill-card-index" aria-hidden="true">03</span>
           </article>
-        </div>
-
-        <div class="levels reveal">
-          <div class="level">
-            <div class="level-top"><span>JavaScript</span><span>90%</span></div>
-            <div class="level-track"><div class="level-fill" data-level="90"></div></div>
-          </div>
-          <div class="level">
-            <div class="level-top"><span>HTML &amp; CSS</span><span>95%</span></div>
-            <div class="level-track"><div class="level-fill" data-level="95"></div></div>
-          </div>
-          <div class="level">
-            <div class="level-top"><span>React</span><span>85%</span></div>
-            <div class="level-track"><div class="level-fill" data-level="85"></div></div>
-          </div>
-          <div class="level">
-            <div class="level-top"><span>Node.js</span><span>80%</span></div>
-            <div class="level-track"><div class="level-fill" data-level="80"></div></div>
-          </div>
+          <article class="skill-card reveal" data-delay="3" style="--skill-accent: var(--teal)">
+            <span class="skill-card-icon" aria-hidden="true">TS</span>
+            <h3>TypeScript</h3>
+            <p>JavaScript dengan tipe yang jelas.</p>
+            <span class="skill-card-index" aria-hidden="true">04</span>
+          </article>
+          <article class="skill-card reveal" style="--skill-accent: var(--red)">
+            <span class="skill-card-icon" aria-hidden="true">⚛</span>
+            <h3>React</h3>
+            <p>Antarmuka berbasis komponen.</p>
+            <span class="skill-card-index" aria-hidden="true">05</span>
+          </article>
+          <article class="skill-card reveal" data-delay="1" style="--skill-accent: var(--green)">
+            <span class="skill-card-icon" aria-hidden="true">V</span>
+            <h3>Vue</h3>
+            <p>Framework progresif untuk UI.</p>
+            <span class="skill-card-index" aria-hidden="true">06</span>
+          </article>
+          <article class="skill-card reveal" data-delay="2" style="--skill-accent: var(--blue)">
+            <span class="skill-card-icon" aria-hidden="true">~</span>
+            <h3>Tailwind CSS</h3>
+            <p>Styling utility-first yang cepat.</p>
+            <span class="skill-card-index" aria-hidden="true">07</span>
+          </article>
+          <article class="skill-card reveal" data-delay="3" style="--skill-accent: var(--green)">
+            <span class="skill-card-icon" aria-hidden="true">⬡</span>
+            <h3>Node.js</h3>
+            <p>JavaScript runtime untuk backend.</p>
+            <span class="skill-card-index" aria-hidden="true">08</span>
+          </article>
+          <article class="skill-card reveal" style="--skill-accent: var(--teal)">
+            <span class="skill-card-icon" aria-hidden="true">EX</span>
+            <h3>Express</h3>
+            <p>Routing &amp; API berbasis Node.</p>
+            <span class="skill-card-index" aria-hidden="true">09</span>
+          </article>
+          <article class="skill-card reveal" data-delay="1" style="--skill-accent: var(--gold)">
+            <span class="skill-card-icon" aria-hidden="true">Py</span>
+            <h3>Python</h3>
+            <p>Scripting, otomasi, dan backend.</p>
+            <span class="skill-card-index" aria-hidden="true">10</span>
+          </article>
+          <article class="skill-card reveal" data-delay="2" style="--skill-accent: var(--red)">
+            <span class="skill-card-icon" aria-hidden="true">{ }</span>
+            <h3>REST API</h3>
+            <p>Komunikasi data antar layanan.</p>
+            <span class="skill-card-index" aria-hidden="true">11</span>
+          </article>
+          <article class="skill-card reveal" data-delay="3" style="--skill-accent: var(--blue)">
+            <span class="skill-card-icon" aria-hidden="true">DB</span>
+            <h3>SQL / NoSQL</h3>
+            <p>Penyimpanan &amp; query data.</p>
+            <span class="skill-card-index" aria-hidden="true">12</span>
+          </article>
+          <article class="skill-card reveal" style="--skill-accent: var(--orange)">
+            <span class="skill-card-icon" aria-hidden="true">⑂</span>
+            <h3>Git</h3>
+            <p>Version control &amp; riwayat kode.</p>
+            <span class="skill-card-index" aria-hidden="true">13</span>
+          </article>
+          <article class="skill-card reveal" data-delay="1" style="--skill-accent: var(--teal)">
+            <span class="skill-card-icon" aria-hidden="true">GH</span>
+            <h3>GitHub</h3>
+            <p>Kolaborasi kode &amp; portfolio repo.</p>
+            <span class="skill-card-index" aria-hidden="true">14</span>
+          </article>
+          <article class="skill-card reveal" data-delay="2" style="--skill-accent: var(--blue)">
+            <span class="skill-card-icon" aria-hidden="true">▣</span>
+            <h3>Docker</h3>
+            <p>Kontainerisasi lingkungan aplikasi.</p>
+            <span class="skill-card-index" aria-hidden="true">15</span>
+          </article>
+          <article class="skill-card reveal" data-delay="3" style="--skill-accent: var(--green)">
+            <span class="skill-card-icon" aria-hidden="true">↻</span>
+            <h3>CI/CD</h3>
+            <p>Otomasi build &amp; deploy.</p>
+            <span class="skill-card-index" aria-hidden="true">16</span>
+          </article>
+          <article class="skill-card reveal" style="--skill-accent: var(--gold)">
+            <span class="skill-card-icon" aria-hidden="true">✦</span>
+            <h3>Figma / UI/UX</h3>
+            <p>Desain antarmuka &amp; prototyping.</p>
+            <span class="skill-card-index" aria-hidden="true">17</span>
+          </article>
         </div>
 
         <div class="marquee reveal" aria-hidden="true">
@@ -276,6 +354,7 @@
         <div class="section-head reveal">
           <p class="eyebrow">03 — Kontak</p>
           <h2 class="section-title">Ayo ngobrol.</h2>
+          <p class="section-subtitle">Kolaborasi, ide, atau sekadar ngobrol teknologi.</p>
         </div>
 
         <div class="contact-grid">
@@ -327,7 +406,7 @@
   <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; <span id="year">2026</span> Vino Afril Kinanda. Dibuat dengan kopi ☕</p>
+      <p><span class="footer-status" aria-hidden="true">[ SYS.ONLINE ]</span> &copy; <span id="year">2026</span> Vino Afril Kinanda. Dibuat dengan kopi ☕</p>
       <a href="#home" class="footer-top">Kembali ke atas <span aria-hidden="true">↑</span></a>
     </div>
   </footer>

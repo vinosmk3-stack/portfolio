@@ -129,6 +129,46 @@
     }
   }
 
+  /* ---------- Demo terminal (information only) ---------- */
+  const terminalInput = document.getElementById("terminalInput");
+  const terminalLive = document.getElementById("terminalLive");
+
+  if (terminalInput && terminalLive) {
+    const echo = (text, className) => {
+      const line = document.createElement("p");
+      if (className) line.className = className;
+      line.textContent = text;
+      terminalLive.appendChild(line);
+    };
+
+    const responses = {
+      help: () => echo("Perintah: help, whoami, skills, contact, about, clear", "hint"),
+      whoami: () => echo("Vino Afril Kinanda — Creative Developer"),
+      about: () => echo("Frontend & backend, design system, dan UI/UX. Berbasis di Dumai, Indonesia."),
+      skills: () => echo("HTML, CSS, JS/TS, React, Vue, Tailwind, Node, Python, SQL, Git, Docker.", "ok"),
+      contact: () => echo("Email    : vinokinanda536@gmail.com\nGitHub   : github.com/vinosmk3-stack\nInstagram: instagram.com/vinz.zz1404", "ok"),
+      clear: () => { terminalLive.textContent = ""; },
+    };
+
+    terminalInput.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter") return;
+
+      const raw = terminalInput.value.trim();
+      terminalInput.value = "";
+      if (!raw) return;
+
+      echo("root@kinanda4:~$ " + raw, "cmd");
+
+      const command = raw.toLowerCase().split(/\s+/)[0];
+      const respond = responses[command];
+      if (respond) {
+        respond();
+      } else {
+        echo("Perintah tidak dikenal. Ketik 'help'.", "err");
+      }
+    });
+  }
+
   /* ---------- Reveal on scroll ---------- */
   const revealEls = document.querySelectorAll(".reveal");
 
@@ -148,32 +188,6 @@
     revealEls.forEach((el) => revealObserver.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add("visible"));
-  }
-
-  /* ---------- Skill level bars ---------- */
-  const levelItems = document.querySelectorAll(".level");
-
-  const fillLevel = (item) => {
-    const fill = item.querySelector(".level-fill");
-    if (fill) fill.style.width = fill.dataset.level + "%";
-  };
-
-  if ("IntersectionObserver" in window && !prefersReducedMotion) {
-    const levelObserver = new IntersectionObserver(
-      (entries, observer) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            fillLevel(entry.target);
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.4 }
-    );
-
-    levelItems.forEach((item) => levelObserver.observe(item));
-  } else {
-    levelItems.forEach(fillLevel);
   }
 
   /* ---------- Marquee: duplicate for seamless loop ---------- */
