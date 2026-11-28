@@ -19,6 +19,7 @@
       .level:nth-child(2) .level-fill { width: 95%; }
       .level:nth-child(3) .level-fill { width: 85%; }
       .level:nth-child(4) .level-fill { width: 80%; }
+      .terminal-body p { opacity: 1; transform: none; }
     </style>
   </noscript>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23111827'/><text x='50' y='50' dy='.35em' text-anchor='middle' font-family='Arial' font-size='46' font-weight='bold' fill='%23ffffff'>V</text></svg>" />
@@ -54,6 +55,15 @@
 
     <!-- HERO -->
     <section class="hero" id="home">
+      <div class="digital-field" aria-hidden="true">
+        <div class="matrix-rain"><span>01011010</span><span>10100110</span><span>00110101</span></div>
+        <i class="particle" style="--x: 7%; --y: 18%; --delay: 0s; --tone: var(--red)"></i>
+        <i class="particle" style="--x: 22%; --y: 72%; --delay: 1.4s; --tone: var(--orange)"></i>
+        <i class="particle" style="--x: 41%; --y: 12%; --delay: 2.6s; --tone: var(--gold)"></i>
+        <i class="particle" style="--x: 58%; --y: 84%; --delay: 0.8s; --tone: var(--green)"></i>
+        <i class="particle" style="--x: 74%; --y: 30%; --delay: 3.2s; --tone: var(--teal)"></i>
+        <i class="particle" style="--x: 89%; --y: 66%; --delay: 1.9s; --tone: var(--blue)"></i>
+      </div>
       <div class="container">
         <div class="hero-top reveal">
           <p class="eyebrow">Creative Developer — Dumai, Indonesia</p>
@@ -61,7 +71,7 @@
         </div>
 
         <h1 class="hero-title reveal" data-delay="1">
-          Vino Afril <span class="hero-title-soft">Kinanda</span>
+          Vino Afril <span class="hero-title-soft glitch" data-text="Kinanda">Kinanda</span>
         </h1>
 
         <div class="hero-grid">
@@ -75,7 +85,22 @@
               Seorang <span id="typeText" class="type-text">Creative Developer</span><span class="type-cursor" aria-hidden="true"></span>
             </p>
 
-            <div class="hero-actions reveal" data-delay="4">
+            <div class="terminal terminal--hero reveal" data-delay="4" aria-label="Terminal informasi profil">
+              <div class="terminal-bar">
+                <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="terminal-title">root@kinanda4: ~</span>
+                <span class="terminal-badge" aria-hidden="true">SYS.ONLINE</span>
+              </div>
+              <div class="terminal-body">
+                <p><span class="prompt">root@kinanda4:~$</span> whoami</p>
+                <p class="terminal-output">Vino Afril Kinanda</p>
+                <p><span class="prompt">root@kinanda4:~$</span> status --profile</p>
+                <p class="terminal-output"><span class="tag tag--green">Status:</span> Creative Developer</p>
+                <p class="terminal-output"><span class="tag tag--blue">System:</span> Online <span class="cursor" aria-hidden="true"></span></p>
+              </div>
+            </div>
+
+            <div class="hero-actions reveal" data-delay="5">
               <a href="#skills" class="btn btn-dark">Lihat skills</a>
               <a href="#contact" class="btn btn-ghost">Hubungi aku</a>
             </div>
@@ -115,6 +140,21 @@
               kombinasi antara teknologi yang tepat dan pengalaman pengguna
               yang baik adalah kunci produk hebat.
             </p>
+
+            <div class="terminal terminal--about reveal" data-delay="1" aria-label="Terminal identitas profil">
+              <div class="terminal-bar">
+                <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="terminal-title">vino@portfolio: ~/profile</span>
+                <span class="terminal-badge" aria-hidden="true">IDENTITY</span>
+              </div>
+              <div class="terminal-body">
+                <p><span class="prompt">vino@portfolio:~$</span> cat identity.conf</p>
+                <p class="terminal-output"><span class="tag tag--gold">name:</span> Vino Afril Kinanda</p>
+                <p class="terminal-output"><span class="tag tag--teal">role:</span> Creative Developer</p>
+                <p class="terminal-output"><span class="tag tag--orange">base:</span> Dumai, Indonesia</p>
+                <p class="terminal-output"><span class="tag tag--blue">mode:</span> frontend · backend · design system <span class="cursor" aria-hidden="true"></span></p>
+              </div>
+            </div>
 
             <ul class="about-list">
               <li>Pemikir kreatif &amp; problem solver</li>
@@ -159,6 +199,7 @@
         <div class="skills-grid">
           <article class="skill-group reveal">
             <div class="skill-group-head">
+              <span class="skill-icon" aria-hidden="true">&lt;/&gt;</span>
               <span class="index">01</span>
               <h3>Frontend</h3>
             </div>
@@ -172,6 +213,7 @@
 
           <article class="skill-group reveal" data-delay="1">
             <div class="skill-group-head">
+              <span class="skill-icon" aria-hidden="true">{ }</span>
               <span class="index">02</span>
               <h3>Backend</h3>
             </div>
@@ -185,6 +227,7 @@
 
           <article class="skill-group reveal" data-delay="2">
             <div class="skill-group-head">
+              <span class="skill-icon" aria-hidden="true">&gt;_</span>
               <span class="index">03</span>
               <h3>Tools &amp; Lainnya</h3>
             </div>
