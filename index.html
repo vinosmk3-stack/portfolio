@@ -1,11 +1,49 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portfolio Vino Afril Kinanda, creative developer yang membangun pengalaman digital cepat, mudah diakses, dan menyenangkan." />
-  <meta name="theme-color" content="#f8f8ff" />
-  <title>Vino Afril Kinanda · Creative Developer</title>
+  <meta name="description" content="Portfolio Vino Afril Kinanda, Full Stack Developer yang membangun pengalaman digital cepat, mudah diakses, dan menyenangkan." />
+  <meta name="theme-color" content="#08090D" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f7f7fb" media="(prefers-color-scheme: light)" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Vino Afril Kinanda" />
+  <title>Vino Afril Kinanda · Full Stack Developer</title>
+
+  <link rel="canonical" href="https://kinanda4.netlify.app/" />
+  <link rel="alternate" hreflang="id" href="https://kinanda4.netlify.app/" />
+  <link rel="alternate" hreflang="en" href="https://kinanda4.netlify.app/" />
+  <link rel="alternate" hreflang="x-default" href="https://kinanda4.netlify.app/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Vino Afril Kinanda · Full Stack Developer" />
+  <meta property="og:description" content="Portfolio Vino Afril Kinanda, Full Stack Developer yang membangun pengalaman digital cepat, mudah diakses, dan menyenangkan." />
+  <meta property="og:url" content="https://kinanda4.netlify.app/" />
+  <meta property="og:image" content="https://kinanda4.netlify.app/img/profile.jpg" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:site_name" content="KINANDA4" />
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Vino Afril Kinanda · Full Stack Developer" />
+  <meta name="twitter:description" content="Portfolio Vino Afril Kinanda, Full Stack Developer." />
+  <meta name="twitter:image" content="https://kinanda4.netlify.app/img/profile.jpg" />
+
+  <!-- Structured data (honest; no invented facts) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Vino Afril Kinanda",
+    "url": "https://kinanda4.netlify.app/",
+    "image": "https://kinanda4.netlify.app/img/profile.jpg",
+    "jobTitle": "Full Stack Developer",
+    "address": { "@type": "PostalAddress", "addressLocality": "Dumai", "addressCountry": "Indonesia" },
+    "email": "mailto:vinosmk3@gmail.com",
+    "sameAs": ["https://github.com/vinosmk3-stack", "https://instagram.com/vinz.zz1404"]
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,13 +54,15 @@
     <style>
       .reveal { opacity: 1; transform: none; }
       .terminal-body p { opacity: 1; transform: none; }
+      /* keep stats honest when JS is off */
+      .stat-num[data-count]::after { content: attr(data-static); }
     </style>
   </noscript>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23111827'/><text x='50' y='50' dy='.35em' text-anchor='middle' font-family='Arial' font-size='46' font-weight='bold' fill='%23ffffff'>V</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2308090D'/><text x='50' y='50' dy='.35em' text-anchor='middle' font-family='Arial' font-size='46' font-weight='bold' fill='%23ffffff'>V</text></svg>" />
 </head>
 <body>
 
-  <a class="skip-link" href="#main">Lewati ke konten</a>
+  <a class="skip-link" href="#main" data-i18n="common.skipToContent">Lewati ke konten</a>
 
   <!-- Scroll progress -->
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -32,15 +72,25 @@
     <div class="container header-inner">
       <a href="#home" class="brand">Vino Afril<span class="brand-mark">.</span><span class="brand-tag" aria-hidden="true">/dev</span></a>
 
-      <nav class="nav" id="nav" aria-label="Navigasi utama">
-        <a href="#about" class="nav-link">Tentang</a>
-        <a href="#skills" class="nav-link">Skills</a>
-        <a href="#contact" class="nav-link">Kontak</a>
+      <nav class="nav" id="nav" aria-label="Navigasi utama" data-i18n-aria="nav.mainNav">
+        <a href="#about" class="nav-link" data-i18n="nav.about">Tentang</a>
+        <a href="#skills" class="nav-link" data-i18n="nav.skills">Skills</a>
+        <a href="#projects" class="nav-link" data-i18n="nav.projects">Projects</a>
+        <a href="#github" class="nav-link" data-i18n="nav.github">GitHub</a>
+        <a href="#journey" class="nav-link" data-i18n="nav.journey">Journey</a>
+        <a href="#contact" class="nav-link" data-i18n="nav.contact">Kontak</a>
       </nav>
 
       <div class="header-actions">
-        <a href="#contact" class="btn btn-dark btn-sm header-cta">Hubungi saya</a>
-        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="nav">
+        <button class="lang-toggle" id="langToggle" type="button" title="Bahasa / Language">
+          <span data-lang-label>ID</span><span class="sr-only">Bahasa / Language</span>
+        </button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ganti tema" title="Ganti tema" data-i18n-aria="common.toggleTheme">
+          <svg class="icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+        <a href="#contact" class="btn btn-dark btn-sm header-cta" data-i18n="nav.contact">Hubungi saya</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="nav" data-i18n-aria="nav.openMenu">
           <span></span><span></span>
         </button>
       </div>
@@ -62,8 +112,8 @@
       </div>
       <div class="container">
         <div class="hero-top reveal">
-          <p class="eyebrow">Creative Developer · Dumai, Indonesia</p>
-          <p class="availability"><span class="status-dot" aria-hidden="true"></span> Tersedia untuk proyek baru</p>
+          <p class="eyebrow" data-i18n="hero.eyebrow">Full Stack Developer · Dumai, Indonesia</p>
+          <p class="availability"><span class="status-dot" aria-hidden="true"></span> <span data-i18n="hero.available">Tersedia untuk proyek baru</span></p>
         </div>
 
         <h1 class="hero-title reveal" data-delay="1">
@@ -72,50 +122,52 @@
 
         <div class="hero-grid">
           <div class="hero-copy">
-            <p class="hero-lead reveal" data-delay="2">
-              Saya membangun pengalaman digital yang cepat, mudah diakses,
-              dan sederhana dipakai, dari ide sampai produksi.
+            <p class="hero-lead reveal" data-delay="2" data-i18n="hero.lead">
+              Saya membangun pengalaman digital yang cepat, mudah diakses, dan sederhana dipakai, dari ide sampai produksi.
             </p>
 
             <p class="hero-role reveal" data-delay="3">
-              Seorang <span id="typeText" class="type-text">Creative Developer</span>
+              <span data-i18n="hero.rolePrefix">Seorang</span> <span id="typeText" class="type-text">Full Stack Developer</span>
             </p>
 
-            <div class="terminal terminal--hero reveal" data-delay="4" aria-label="Terminal informasi profil">
+            <!-- FEATURE 1: Interactive Terminal -->
+            <div class="terminal terminal--hero reveal" data-delay="4" aria-label="Terminal interaktif" id="heroTerminal">
               <div class="terminal-bar">
                 <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                 <span class="terminal-title">root@kinanda4: ~</span>
                 <span class="terminal-badge" aria-hidden="true">SYS.ONLINE</span>
               </div>
-              <div class="terminal-body">
+              <div class="terminal-body" id="terminalBody">
                 <p><span class="prompt">root@kinanda4:~$</span> whoami</p>
                 <p class="terminal-output">Vino Afril Kinanda</p>
                 <p><span class="prompt">root@kinanda4:~$</span> status --profile</p>
-                <p class="terminal-output"><span class="tag tag--green">Status:</span> Creative Developer</p>
+                <p class="terminal-output"><span class="tag tag--green">Status:</span> Full Stack Developer</p>
                 <p class="terminal-output"><span class="tag tag--blue">System:</span> Online</p>
               </div>
               <div class="terminal-input-row">
                 <span class="prompt">root@kinanda4:~$</span>
                 <label class="sr-only" for="terminalInput">Perintah terminal</label>
-                <input id="terminalInput" type="text" placeholder="ketik 'help'" autocomplete="off" spellcheck="false" />
+                <input id="terminalInput" type="text" placeholder="ketik 'help'" autocomplete="off" spellcheck="false" autocapitalize="off" />
               </div>
               <div class="terminal-live" id="terminalLive" role="status" aria-live="polite"></div>
+              <p class="terminal-hint sr-only">Simulasi terminal informasi. Tidak menjalankan perintah sistem.</p>
             </div>
 
             <div class="hero-actions reveal" data-delay="5">
-              <a href="#skills" class="btn btn-dark">Lihat skills</a>
-              <a href="#contact" class="btn btn-ghost">Hubungi aku</a>
+              <a href="#skills" class="btn btn-dark" data-i18n="hero.seeSkills">Lihat skills</a>
+              <a href="#contact" class="btn btn-ghost" data-i18n="hero.contactMe">Hubungi aku</a>
+              <a href="#" class="btn btn-ghost" id="downloadCv" data-download-cv data-i18n="nav.downloadCv">Download CV</a>
             </div>
 
-            <ul class="hero-socials reveal" data-delay="5" aria-label="Tautan sosial">
+            <ul class="hero-socials reveal" data-delay="5" aria-label="Tautan sosial" data-i18n-aria="hero.socials">
               <li><a href="https://github.com/vinosmk3-stack" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></li>
               <li><a href="https://instagram.com/vinz.zz1404" target="_blank" rel="noopener">Instagram <span aria-hidden="true">↗</span></a></li>
-              <li><a href="mailto:vinokinanda536@gmail.com">Email <span aria-hidden="true">↗</span></a></li>
+              <li><a href="mailto:vinosmk3@gmail.com">Email <span aria-hidden="true">↗</span></a></li>
             </ul>
           </div>
 
           <figure class="hero-portrait reveal" data-delay="2">
-            <img src="img/profile.jpg" width="720" height="720" alt="Foto profil Vino Afril Kinanda" />
+            <img src="img/profile.jpg" width="720" height="720" alt="Foto profil Vino Afril Kinanda" fetchpriority="high" decoding="async" />
             <div class="hero-orbit" aria-hidden="true">
               <span class="orbit-chip" style="--ox: -14%; --oy: 10%; --tone: var(--orange)">JS</span>
               <span class="orbit-chip" style="--ox: 104%; --oy: 24%; --tone: var(--blue)">TS</span>
@@ -132,42 +184,37 @@
     <section class="section" id="about">
       <div class="container">
         <div class="section-head reveal">
-          <h2 class="section-title">Kenalan dulu.</h2>
-          <p class="section-subtitle">Sedikit cerita tentang saya, cara kerja, dan hal yang saya suka bangun.</p>
+          <h2 class="section-title" data-i18n="about.title">Kenalan dulu.</h2>
+          <p class="section-subtitle" data-i18n="about.subtitle">Sedikit cerita tentang saya, cara kerja, dan hal yang saya suka bangun.</p>
         </div>
 
         <div class="about-grid">
           <div class="about-visual reveal">
             <figure class="about-portrait">
-              <img src="img/profile.jpg" width="720" height="720" alt="Foto profil Vino Afril Kinanda" />
+              <img src="img/profile.jpg" width="720" height="720" alt="Foto profil Vino Afril Kinanda" loading="lazy" decoding="async" />
               <figcaption><span class="tag tag--teal">// profile</span> Vino Afril Kinanda</figcaption>
             </figure>
 
             <div class="about-info">
               <div class="info-card">
                 <span class="info-icon" aria-hidden="true">⌖</span>
-                <div><span>Lokasi</span><strong>Dumai, Indonesia</strong></div>
+                <div><span data-i18n="about.location">Lokasi</span><strong>Dumai, Indonesia</strong></div>
               </div>
               <div class="info-card">
                 <span class="info-icon" aria-hidden="true">◉</span>
-                <div><span>Status</span><strong>Tersedia untuk proyek baru</strong></div>
+                <div><span data-i18n="about.status">Status</span><strong data-i18n="hero.available">Tersedia untuk proyek baru</strong></div>
               </div>
               <div class="info-card">
                 <span class="info-icon" aria-hidden="true">⌘</span>
-                <div><span>Fokus</span><strong>Frontend &amp; backend</strong></div>
+                <div><span data-i18n="about.focus">Fokus</span><strong data-i18n="about.focusValue">Frontend &amp; backend</strong></div>
               </div>
             </div>
           </div>
 
           <div class="about-text reveal">
-            <p class="about-lead">
-              Saya suka mengubah ide rumit menjadi produk yang sederhana
-              dan menyenangkan digunakan.
-            </p>
-            <p class="muted">
-              Saya bekerja di <strong>frontend dan backend</strong>, membangun aplikasi web,
-              tools, dan design system. Saya memilih teknologi yang sesuai kebutuhan
-              proyek dan memperhatikan cara orang memakai hasilnya.
+            <p class="about-lead" data-i18n="about.lead">Saya suka mengubah ide rumit menjadi produk yang sederhana dan menyenangkan digunakan.</p>
+            <p class="muted" data-i18n="about.body">
+              Saya bekerja di <strong>frontend dan backend</strong>, membangun aplikasi web, tools, dan design system. Saya memilih teknologi yang sesuai kebutuhan proyek dan memperhatikan cara orang memakai hasilnya.
             </p>
 
             <div class="terminal terminal--about reveal" data-delay="1" aria-label="Terminal identitas profil">
@@ -179,7 +226,7 @@
               <div class="terminal-body">
                 <p><span class="prompt">vino@portfolio:~$</span> cat identity.conf</p>
                 <p class="terminal-output"><span class="tag tag--gold">name:</span> Vino Afril Kinanda</p>
-                <p class="terminal-output"><span class="tag tag--teal">role:</span> Creative Developer</p>
+                <p class="terminal-output"><span class="tag tag--teal">role:</span> Full Stack Developer</p>
                 <p class="terminal-output"><span class="tag tag--orange">base:</span> Dumai, Indonesia</p>
                 <p class="terminal-output"><span class="tag tag--blue">mode:</span> frontend · backend · design system</p>
               </div>
@@ -192,148 +239,109 @@
               <li>Belajar hal baru setiap hari</li>
             </ul>
 
-            <div class="interest-row" aria-label="Minat teknologi">
+            <div class="interest-row" aria-label="Minat teknologi" data-i18n-aria="about.interests">
               <span>Design system</span><span>Performa</span><span>Aksesibilitas</span><span>UI/UX</span>
             </div>
 
-            <a href="#contact" class="link-arrow">Mari bekerja sama <span aria-hidden="true">→</span></a>
+            <a href="#contact" class="link-arrow" data-i18n="about.collab">Mari bekerja sama <span aria-hidden="true">→</span></a>
           </div>
         </div>
 
-        <dl class="stats stats--wide reveal" data-delay="1">
-          <div class="stat">
-            <dt>Tahun pengalaman</dt>
-            <dd><span class="stat-num" data-count="2">0</span><span class="stat-suffix">+</span></dd>
-          </div>
-          <div class="stat">
-            <dt>Proyek selesai</dt>
-            <dd><span class="stat-num" data-count="20">0</span><span class="stat-suffix">+</span></dd>
-          </div>
-          <div class="stat">
-            <dt>Teknologi dikuasai</dt>
-            <dd><span class="stat-num" data-count="10">0</span><span class="stat-suffix">+</span></dd>
-          </div>
-          <div class="stat">
-            <dt>Dedikasi</dt>
-            <dd><span class="stat-num" data-count="100">0</span><span class="stat-suffix">%</span></dd>
-          </div>
+        <!-- Honest facts (no fabricated statistics). Numeric GitHub count is filled live. -->
+        <dl class="stats stats--wide reveal" data-delay="1" id="facts" aria-label="Fakta singkat">
+          <div class="stat"><dt>Lokasi</dt><dd>Dumai, Indonesia</dd></div>
+          <div class="stat"><dt>Fokus</dt><dd>Frontend &amp; backend</dd></div>
+          <div class="stat"><dt>Repo publik GitHub</dt><dd><span id="factPublicRepos">…</span></dd></div>
+          <div class="stat"><dt>Status</dt><dd>Tersedia untuk proyek baru</dd></div>
         </dl>
       </div>
     </section>
 
-    <!-- SKILLS -->
+    <!-- FEATURE 5: INTERACTIVE SKILLS MAP -->
     <section class="section" id="skills">
       <div class="container">
         <div class="section-head reveal">
-          <h2 class="section-title">Technology arsenal.</h2>
-          <p class="section-subtitle">Teknologi yang saya pakai untuk membangun produk digital.</p>
+          <h2 class="section-title" data-i18n="skills.title">Technology arsenal.</h2>
+          <p class="section-subtitle" data-i18n="skills.subtitle">Teknologi yang saya pakai untuk membangun produk digital.</p>
         </div>
-
-        <div class="arsenal-grid">
-          <article class="skill-card reveal" style="--skill-accent: var(--orange)">
-            <span class="skill-card-icon" aria-hidden="true">&lt;/&gt;</span>
-            <h3>HTML5</h3>
-            <p>Markup semantik &amp; struktur konten.</p>
-            <span class="skill-card-index" aria-hidden="true">01</span>
-          </article>
-          <article class="skill-card reveal" data-delay="1" style="--skill-accent: var(--blue)">
-            <span class="skill-card-icon" aria-hidden="true">#</span>
-            <h3>CSS3</h3>
-            <p>Styling responsif &amp; layout modern.</p>
-            <span class="skill-card-index" aria-hidden="true">02</span>
-          </article>
-          <article class="skill-card reveal" data-delay="2" style="--skill-accent: var(--gold)">
-            <span class="skill-card-icon" aria-hidden="true">JS</span>
-            <h3>JavaScript</h3>
-            <p>Logika interaktif di browser.</p>
-            <span class="skill-card-index" aria-hidden="true">03</span>
-          </article>
-          <article class="skill-card reveal" data-delay="3" style="--skill-accent: var(--teal)">
-            <span class="skill-card-icon" aria-hidden="true">TS</span>
-            <h3>TypeScript</h3>
-            <p>JavaScript dengan tipe yang jelas.</p>
-            <span class="skill-card-index" aria-hidden="true">04</span>
-          </article>
-          <article class="skill-card reveal" style="--skill-accent: var(--red)">
-            <span class="skill-card-icon" aria-hidden="true">⚛</span>
-            <h3>React</h3>
-            <p>Antarmuka berbasis komponen.</p>
-            <span class="skill-card-index" aria-hidden="true">05</span>
-          </article>
-          <article class="skill-card reveal" data-delay="1" style="--skill-accent: var(--green)">
-            <span class="skill-card-icon" aria-hidden="true">V</span>
-            <h3>Vue</h3>
-            <p>Framework progresif untuk UI.</p>
-            <span class="skill-card-index" aria-hidden="true">06</span>
-          </article>
-          <article class="skill-card reveal" data-delay="2" style="--skill-accent: var(--blue)">
-            <span class="skill-card-icon" aria-hidden="true">~</span>
-            <h3>Tailwind CSS</h3>
-            <p>Styling utility-first yang cepat.</p>
-            <span class="skill-card-index" aria-hidden="true">07</span>
-          </article>
-          <article class="skill-card reveal" data-delay="3" style="--skill-accent: var(--green)">
-            <span class="skill-card-icon" aria-hidden="true">⬡</span>
-            <h3>Node.js</h3>
-            <p>JavaScript runtime untuk backend.</p>
-            <span class="skill-card-index" aria-hidden="true">08</span>
-          </article>
-          <article class="skill-card reveal" style="--skill-accent: var(--teal)">
-            <span class="skill-card-icon" aria-hidden="true">EX</span>
-            <h3>Express</h3>
-            <p>Routing &amp; API berbasis Node.</p>
-            <span class="skill-card-index" aria-hidden="true">09</span>
-          </article>
-          <article class="skill-card reveal" data-delay="1" style="--skill-accent: var(--gold)">
-            <span class="skill-card-icon" aria-hidden="true">Py</span>
-            <h3>Python</h3>
-            <p>Scripting, otomasi, dan backend.</p>
-            <span class="skill-card-index" aria-hidden="true">10</span>
-          </article>
-          <article class="skill-card reveal" data-delay="2" style="--skill-accent: var(--red)">
-            <span class="skill-card-icon" aria-hidden="true">{ }</span>
-            <h3>REST API</h3>
-            <p>Komunikasi data antar layanan.</p>
-            <span class="skill-card-index" aria-hidden="true">11</span>
-          </article>
-          <article class="skill-card reveal" data-delay="3" style="--skill-accent: var(--blue)">
-            <span class="skill-card-icon" aria-hidden="true">DB</span>
-            <h3>SQL / NoSQL</h3>
-            <p>Penyimpanan &amp; query data.</p>
-            <span class="skill-card-index" aria-hidden="true">12</span>
-          </article>
-          <article class="skill-card reveal" style="--skill-accent: var(--orange)">
-            <span class="skill-card-icon" aria-hidden="true">⑂</span>
-            <h3>Git</h3>
-            <p>Version control &amp; riwayat kode.</p>
-            <span class="skill-card-index" aria-hidden="true">13</span>
-          </article>
-          <article class="skill-card reveal" data-delay="1" style="--skill-accent: var(--teal)">
-            <span class="skill-card-icon" aria-hidden="true">GH</span>
-            <h3>GitHub</h3>
-            <p>Kolaborasi kode &amp; portfolio repo.</p>
-            <span class="skill-card-index" aria-hidden="true">14</span>
-          </article>
-          <article class="skill-card reveal" data-delay="2" style="--skill-accent: var(--blue)">
-            <span class="skill-card-icon" aria-hidden="true">▣</span>
-            <h3>Docker</h3>
-            <p>Kontainerisasi lingkungan aplikasi.</p>
-            <span class="skill-card-index" aria-hidden="true">15</span>
-          </article>
-          <article class="skill-card reveal" data-delay="3" style="--skill-accent: var(--green)">
-            <span class="skill-card-icon" aria-hidden="true">↻</span>
-            <h3>CI/CD</h3>
-            <p>Otomasi build &amp; deploy.</p>
-            <span class="skill-card-index" aria-hidden="true">16</span>
-          </article>
-          <article class="skill-card reveal" style="--skill-accent: var(--gold)">
-            <span class="skill-card-icon" aria-hidden="true">✦</span>
-            <h3>Figma / UI/UX</h3>
-            <p>Desain antarmuka &amp; prototyping.</p>
-            <span class="skill-card-index" aria-hidden="true">17</span>
-          </article>
+        <div class="skills-toolbar reveal" role="group" aria-label="Filter skill">
+          <div class="chip-row" id="skillCategories"></div>
         </div>
+        <div class="arsenal-grid" id="skillsGrid"></div>
+        <noscript><p class="muted">Aktifkan JavaScript untuk melihat peta skill interaktif.</p></noscript>
+      </div>
+    </section>
 
+    <!-- FEATURE 2: PROJECT CASE STUDY -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title" data-i18n="projects.title">Project case study.</h2>
+          <p class="section-subtitle" data-i18n="projects.subtitle">Project asli. Detail yang belum tersedia ditandai, tidak dikarang.</p>
+        </div>
+        <div class="projects-toolbar reveal">
+          <label class="sr-only" for="projectSearch" data-i18n="projects.search">Cari project...</label>
+          <input type="search" id="projectSearch" class="input" placeholder="Cari project..." data-i18n-ph="projects.search" />
+          <select id="projectCategory" class="input" aria-label="Kategori" data-i18n-aria="projects.filterCategory" data-i18n-key="projects.allCategories"><option value="">Semua kategori</option></select>
+          <select id="projectTech" class="input" aria-label="Teknologi" data-i18n-aria="projects.filterTech" data-i18n-key="projects.allTech"><option value="">Semua teknologi</option></select>
+        </div>
+        <div class="projects-grid" id="projectsGrid" aria-live="polite"></div>
+        <p class="muted projects-empty" id="projectsEmpty" hidden data-i18n="projects.noResults">Tidak ada project yang cocok.</p>
+      </div>
+    </section>
+
+    <!-- Project detail dialog (FEATURE 2) -->
+    <dialog class="project-dialog" id="projectDialog" aria-labelledby="projectDialogTitle">
+      <div class="dialog-inner">
+        <button class="dialog-close" id="projectDialogClose" type="button" aria-label="Tutup">×</button>
+        <div id="projectDialogBody"></div>
+      </div>
+    </dialog>
+
+    <!-- FEATURE 3: GITHUB LIVE ACTIVITY -->
+    <section class="section" id="github">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title" data-i18n="github.title">GitHub live activity.</h2>
+          <p class="section-subtitle" data-i18n="github.subtitle">Data publik dari GitHub API, dimuat secara dinamis.</p>
+        </div>
+        <div id="githubStats" class="github-stats" aria-live="polite"></div>
+        <div id="githubList" class="github-list" aria-live="polite">
+          <p class="muted" data-i18n="github.loading">Memuat data GitHub…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURE 8: DEVELOPER JOURNEY TIMELINE -->
+    <section class="section" id="journey">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title" data-i18n="journey.title">Developer journey.</h2>
+          <p class="section-subtitle" data-i18n="journey.subtitle">Perjalanan belajar &amp; pengembangan (riwayat asli; tanggal yang tidak diketahui ditandai).</p>
+        </div>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+    </section>
+
+    <!-- Certificate gallery -->
+    <section class="section" id="certificates">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title" data-i18n="certificates.title">Certificate gallery.</h2>
+          <p class="section-subtitle" data-i18n="certificates.subtitle">Sertifikat (tidak ada data palsu).</p>
+        </div>
+        <div class="cert-grid" id="certGrid"></div>
+      </div>
+    </section>
+
+    <!-- FEATURE 7: VISITOR ANALYTICS -->
+    <section class="section" id="analytics">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="section-title" data-i18n="analytics.title">Statistik pengunjung</h2>
+          <p class="section-subtitle" data-i18n="analytics.subtitle">Analytics privasi. Tidak ada data pribadi; IP tidak disimpan permanen.</p>
+        </div>
+        <div id="analyticsView" aria-live="polite"></div>
       </div>
     </section>
 
@@ -341,50 +349,50 @@
     <section class="section contact" id="contact">
       <div class="container">
         <div class="section-head reveal">
-          <h2 class="section-title">Ayo ngobrol.</h2>
-          <p class="section-subtitle">Kolaborasi, ide, atau sekadar ngobrol teknologi.</p>
+          <h2 class="section-title" data-i18n="contact.title">Ayo ngobrol.</h2>
+          <p class="section-subtitle" data-i18n="contact.subtitle">Kolaborasi, ide, atau sekadar ngobrol teknologi.</p>
         </div>
 
         <div class="contact-grid">
           <div class="contact-info reveal">
-            <p class="contact-lead">
-              Punya proyek, ide, atau cuma mau ngobrol seputar teknologi?
-              Inbox saya selalu terbuka.
-            </p>
-
-            <a class="contact-email" href="mailto:vinokinanda536@gmail.com">vinokinanda536@gmail.com</a>
-
+            <p class="contact-lead" data-i18n="contact.lead">Punya proyek, ide, atau cuma mau ngobrol seputar teknologi? Inbox saya selalu terbuka.</p>
+            <a class="contact-email" href="mailto:vinosmk3@gmail.com">vinosmk3@gmail.com</a>
             <ul class="contact-meta">
-              <li><span>Lokasi</span> Dumai, Indonesia</li>
-              <li><span>GitHub</span> <a href="https://github.com/vinosmk3-stack" target="_blank" rel="noopener">@vinosmk3-stack</a></li>
-              <li><span>Instagram</span> <a href="https://instagram.com/vinz.zz1404" target="_blank" rel="noopener">@vinz.zz1404</a></li>
+              <li><span data-i18n="contact.location">Lokasi</span> Dumai, Indonesia</li>
+              <li><span data-i18n="contact.github">GitHub</span> <a href="https://github.com/vinosmk3-stack" target="_blank" rel="noopener">@vinosmk3-stack</a></li>
+              <li><span data-i18n="contact.instagram">Instagram</span> <a href="https://instagram.com/vinz.zz1404" target="_blank" rel="noopener">@vinz.zz1404</a></li>
             </ul>
+            <a href="#" class="btn btn-ghost" id="downloadCv2" data-download-cv data-i18n="nav.downloadCv">Download CV</a>
           </div>
 
-          <form class="contact-form reveal" data-delay="1" id="contactForm" novalidate>
+          <form class="contact-form reveal" data-delay="1" id="contactForm" name="contact" data-netlify="true" data-netlify-honeypot="website" novalidate>
+            <input type="hidden" name="form-name" value="contact" />
             <div class="form-row">
               <div class="form-group">
-                <label for="name">Nama</label>
-                <input type="text" id="name" name="name" placeholder="Nama kamu" required />
+                <label for="name" data-i18n="contact.name">Nama</label>
+                <input type="text" id="name" name="name" placeholder="Nama kamu" required autocomplete="name" maxlength="100" aria-describedby="nameErr" />
+                <span class="field-error" id="nameErr" role="alert"></span>
               </div>
               <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" placeholder="email@kamu.com" required />
+                <label for="email" data-i18n="contact.email">Email</label>
+                <input type="email" id="email" name="email" placeholder="email@kamu.com" required autocomplete="email" maxlength="200" aria-describedby="emailErr" />
+                <span class="field-error" id="emailErr" role="alert"></span>
               </div>
             </div>
-
             <div class="form-group">
-              <label for="subject">Subjek</label>
-              <input type="text" id="subject" name="subject" placeholder="Apa yang mau dibahas?" required />
+              <label for="subject" data-i18n="contact.subject">Subjek</label>
+              <input type="text" id="subject" name="subject" placeholder="Apa yang mau dibahas?" required maxlength="200" aria-describedby="subjectErr" />
+              <span class="field-error" id="subjectErr" role="alert"></span>
             </div>
-
             <div class="form-group">
-              <label for="message">Pesan</label>
-              <textarea id="message" name="message" rows="4" placeholder="Tulis pesanmu di sini..." required></textarea>
+              <label for="message" data-i18n="contact.message">Pesan</label>
+              <textarea id="message" name="message" rows="4" placeholder="Tulis pesanmu di sini..." required maxlength="5000" aria-describedby="messageErr"></textarea>
+              <span class="field-error" id="messageErr" role="alert"></span>
             </div>
-
-            <button type="submit" class="btn btn-dark btn-block">Kirim pesan <span aria-hidden="true">→</span></button>
-            <p class="form-status" id="formStatus" role="status"></p>
+            <!-- honeypot (anti-spam; hidden from users) -->
+            <div class="hp" aria-hidden="true"><label>Jangan isi<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+            <button type="submit" class="btn btn-dark btn-block" data-i18n="contact.send">Kirim pesan <span aria-hidden="true">→</span></button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
           </form>
         </div>
       </div>
@@ -395,15 +403,56 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p><span class="footer-status" aria-hidden="true">[ SYS.ONLINE ]</span> &copy; <span id="year">2026</span> Vino Afril Kinanda.</p>
-      <a href="#home" class="footer-top">Kembali ke atas <span aria-hidden="true">↑</span></a>
+      <div class="footer-links">
+        <a href="#home" class="footer-top" data-i18n="common.backToTop">Kembali ke atas <span aria-hidden="true">↑</span></a>
+        <a href="/cv.html" id="footerCv" data-i18n="nav.downloadCv">Download CV</a>
+      </div>
     </div>
   </footer>
 
   <!-- Back to top -->
-  <button class="to-top" id="toTop" type="button" aria-label="Kembali ke atas">
+  <button class="to-top" id="toTop" type="button" aria-label="Kembali ke atas" data-i18n-aria="common.backToTop">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16a1 1 0 0 1-.7-.29l-5-5a1 1 0 0 1 1.4-1.42L12 13.6l4.3-4.3a1 1 0 1 1 1.4 1.42l-5 5A1 1 0 0 1 12 16z"/></svg>
   </button>
 
-  <script src="js/main.js"></script>
+  <!-- FEATURE 6: COMMAND PALETTE -->
+  <div class="palette" id="palette" hidden>
+    <div class="palette-backdrop" data-palette-close></div>
+    <div class="palette-dialog" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="palette-search">
+        <span aria-hidden="true">⌘</span>
+        <label class="sr-only" for="paletteInput">Cari perintah</label>
+        <input id="paletteInput" type="text" placeholder="Ketik perintah atau cari…" autocomplete="off" spellcheck="false" />
+        <kbd>ESC</kbd>
+      </div>
+      <ul class="palette-list" id="paletteList" role="listbox"></ul>
+      <div class="palette-foot"><span>↑↓ navigasi</span><span>↵ buka</span><span>ESC tutup</span></div>
+    </div>
+  </div>
+
+  <!-- FEATURE 4: AI PORTFOLIO ASSISTANT -->
+  <div class="assistant" id="assistant">
+    <button class="assistant-fab" id="assistantFab" type="button" aria-expanded="false" aria-controls="assistantPanel">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z"/><path d="M19 15l.7 1.6L21.3 17l-1.6.7L19 19.3l-.7-1.6L16.7 17l1.6-.7z"/></svg>
+      <span aria-hidden="true">AI</span><span class="sr-only">Buka asisten</span>
+    </button>
+    <section class="assistant-panel" id="assistantPanel" aria-label="AI Portfolio Assistant" hidden>
+      <header class="assistant-head">
+        <div><strong data-i18n="assistant.title">AI Portfolio Assistant</strong><span class="assistant-mode" id="assistantMode" data-i18n="assistant.demoMode">Mode demo</span></div>
+        <button class="assistant-close" id="assistantClose" type="button" aria-label="Tutup">×</button>
+      </header>
+      <p class="assistant-sub" id="assistantSub" data-i18n="assistant.subtitle">Tanya seputar profil, skill, project, teknologi, atau kontak.</p>
+      <p class="assistant-note" id="assistantNote" data-i18n="assistant.demoNote">Asisten ini memakai mode demo (data portofolio, bukan AI sungguhan).</p>
+      <div class="assistant-log" id="assistantLog" role="log" aria-live="polite"></div>
+      <div class="assistant-suggest" id="assistantSuggest" aria-label="Pertanyaan disarankan"></div>
+      <form class="assistant-form" id="assistantForm">
+        <label class="sr-only" for="assistantInput" data-i18n="assistant.placeholder">Tulis pertanyaan…</label>
+        <input id="assistantInput" type="text" placeholder="Tulis pertanyaan…" maxlength="500" autocomplete="off" />
+        <button type="submit" data-i18n="assistant.send">Kirim</button>
+      </form>
+    </section>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>

@@ -1,0 +1,2 @@
+# SPA fallback not needed; serve custom 404
+/cv      /cv.html   200

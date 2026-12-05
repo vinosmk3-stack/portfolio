@@ -1,0 +1,51 @@
+# KINANDA4 2.0 — Netlify configuration (no build step; static + serverless)
+[build]
+  publish = "."
+  command = ""
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Clean URLs + SPA-less 404
+[[redirects]]
+  from = "/cv"
+  to = "/cv.html"
+  status = 200
+
+# API -> Netlify Functions (serverless; no secrets in frontend)
+[[redirects]]
+  from = "/api/github/*"
+  to = "/.netlify/functions/github/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/chat"
+  to = "/.netlify/functions/chat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/contact"
+  to = "/.netlify/functions/contact"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/analytics"
+  to = "/.netlify/functions/analytics"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/analytics/stats"
+  to = "/.netlify/functions/analytics?stats=1"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/analytics/*"
+  to = "/.netlify/functions/analytics/:splat"
+  status = 200
+  force = true

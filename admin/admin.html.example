@@ -1,0 +1,28 @@
+<!--
+  STAGE 12 — Admin Dashboard SCAFFOLD (NOT SERVED). 
+  Named *.example so it is NOT published as a live admin page.
+  RULE: admin MUST NOT be accessible without authentication.
+  This is NOT a working admin; NOT verified; NOT accessible; no real data; no secret.
+-->
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin · KINANDA4 2.0</title>
+</head>
+<body>
+  <main id="main">
+    <h1>Admin Dashboard</h1>
+    <!--
+      REQUIRES server-side authentication + authorization before ANY admin UI/data.
+      - Only render after server verifies an authenticated admin session.
+      - No statistic/data shown here; no fake numbers; no secret in frontend.
+      - This example is NOT connected to any backend/DB and NOT accessible.
+      See docs/STAGE12.md.
+    -->
+    <p role="alert">Authentication required. Admin not active. See docs/STAGE12.md.</p>
+  </main>
+</body>
+</html>

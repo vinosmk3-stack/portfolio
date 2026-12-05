@@ -20,3 +20,6 @@ npm-debug.log*
 .idea/
 .DS_Store
 Thumbs.db
+# Local public-token config (do not commit)
+js/config.js
+

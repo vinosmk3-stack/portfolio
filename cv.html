@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>CV · Vino Afril Kinanda</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body { background: var(--bg-main, #08090D); }
+    .cv { max-width: 800px; margin: 0 auto; padding: 48px 24px; }
+    .cv-actions { display: flex; gap: 12px; margin-bottom: 24px; }
+    .cv-section { margin-top: 28px; }
+    .cv-section h2 { font-size: 1.1rem; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+    .cv-note { color: var(--muted-2); font-size: .85rem; margin-top: 28px; border-top: 1px solid var(--line); padding-top: 14px; }
+    @media print { .cv-actions { display: none; } body { background: #fff; color: #000; } .cv-note { color: #333; } }
+  </style>
+</head>
+<body>
+  <main class="cv" id="main">
+    <div class="cv-actions">
+      <button class="btn btn-dark btn-sm" id="printCv">Cetak / Simpan sebagai PDF</button>
+      <a class="btn btn-ghost btn-sm" href="/">Kembali ke portfolio</a>
+    </div>
+
+    <h1>Vino Afril Kinanda</h1>
+    <p><strong>Full Stack Developer</strong> · Frontend &amp; backend · Dumai, Indonesia</p>
+    <p>Email: <a href="mailto:vinosmk3@gmail.com">vinosmk3@gmail.com</a> · GitHub: <a href="https://github.com/vinosmk3-stack" target="_blank" rel="noopener">@vinosmk3-stack</a> · Instagram: <a href="https://instagram.com/vinz.zz1404" target="_blank" rel="noopener">@vinz.zz1404</a></p>
+
+    <section class="cv-section">
+      <h2>Ringkasan</h2>
+      <p>Membangun pengalaman digital yang cepat, mudah diakses, dan sederhana dipakai, dari ide sampai produksi. Memilih teknologi sesuai kebutuhan proyek dan memperhatikan cara orang memakai hasilnya.</p>
+    </section>
+
+    <section class="cv-section">
+      <h2>Kemampuan (tercantum di portfolio)</h2>
+      <p>HTML5, CSS3, JavaScript, TypeScript, React, Vue, Tailwind CSS, Node.js, Express, Python, REST API, SQL / NoSQL, Git, GitHub, Docker, CI/CD, Figma / UI/UX. <em>Level belum dikonfirmasi; sebagian perlu konfirmasi pemilik.</em></p>
+    </section>
+
+    <section class="cv-section">
+      <h2>Project (asli)</h2>
+      <ul>
+        <li><strong>KINANDA4 · Portfolio</strong> — portfolio developer (HTML/CSS/JavaScript). <a href="https://kinanda4.netlify.app" target="_blank" rel="noopener">kinanda4.netlify.app</a> · <a href="https://github.com/vinosmk3-stack/portfolio" target="_blank" rel="noopener">repo</a></li>
+        <li><strong>web-smk</strong> — repository publik (konten perlu konfirmasi). <a href="https://github.com/vinosmk3-stack/web-smk" target="_blank" rel="noopener">repo</a></li>
+        <li><strong>web_smk_fix</strong> — repository publik HTML (detail perlu konfirmasi). <a href="https://github.com/vinosmk3-stack/web_smk_fix" target="_blank" rel="noopener">repo</a></li>
+      </ul>
+    </section>
+
+    <p class="cv-note">CV ini digenerate dari data terverifikasi di portfolio. <strong>Tidak ada riwayat kerja, tanggal, pendidikan, atau sertifikat yang dikarang.</strong> Kelengkapan perlu konfirmasi pemilik. Jika pemilik menyediakan file CV asli, ganti link Download CV dengan file tersebut. Gunakan "Cetak / Simpan sebagai PDF".</p>
+  \n</main>
+<script type="module" src="/js/cv-print.js"></script></body>
+</html>
